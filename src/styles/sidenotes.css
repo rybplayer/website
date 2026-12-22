@@ -40,7 +40,7 @@
     inset-inline-end: var(--grid-edge);
     z-index: 10;
     display: block;
-    width: calc(3 * var(--grid-column-width) + 2 * var(--grid-gutter));
+    width: var(--sidebar-width);
     pointer-events: none;
   }
 

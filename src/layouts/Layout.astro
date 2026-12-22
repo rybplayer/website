@@ -28,6 +28,7 @@ type Props = {
 }
 
 const { crumbs, sidenotes = false } = Astro.props
+const isHome = Astro.url.pathname === "/"
 const hasToc = Astro.slots.has("toc")
 ---
 
@@ -36,7 +37,7 @@ const hasToc = Astro.slots.has("toc")
     <slot name="head" />
   </MetaHead>
   <body>
-    <page-grid data-toc={hasToc || undefined}>
+    <page-grid>
       <page-header>
         <page-nav>
           <Sidebar crumbs={crumbs}
@@ -47,9 +48,9 @@ const hasToc = Astro.slots.has("toc")
             <page-toc><slot name="toc" /></page-toc>
           )}
       </page-header>
-      <page-content>
+      <page-content data-home={isHome || undefined}>
         <main><slot /></main>
-        <page-footer><Footer /></page-footer>
+        <page-footer><Footer {isHome} /></page-footer>
       </page-content>
     </page-grid>
     {sidenotes && <Sidenotes />}
@@ -61,7 +62,10 @@ const hasToc = Astro.slots.has("toc")
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    grid-template-columns:
+      minmax(var(--sidebar-min), 1fr)
+      minmax(0, var(--content-width))
+      minmax(var(--sidebar-min), 1fr);
     gap: var(--grid-gutter);
     max-width: var(--grid-max-width);
     min-height: 100svh;
@@ -98,35 +102,35 @@ const hasToc = Astro.slots.has("toc")
   page-nav {
     display: block;
     min-width: 0;
-    grid-column: 1 / 3;
+    grid-column: 1;
     grid-row: 1;
 
     @media screen and (width >= 64rem) {
       position: fixed;
       inset-block: var(--page-offset-top) var(--page-offset-bottom);
       inset-inline-start: var(--grid-edge);
-      width: calc(2 * var(--grid-column-width) + var(--grid-gutter));
+      width: var(--sidebar-width);
     }
   }
 
   page-toc {
     display: block;
     min-width: 0;
-    grid-column: 10 / 13;
+    grid-column: 3;
     grid-row: 1;
 
     @media screen and (width >= 64rem) {
       position: fixed;
       inset-block: var(--page-offset-top) var(--page-offset-bottom);
       inset-inline-end: var(--grid-edge);
-      width: calc(3 * var(--grid-column-width) + 2 * var(--grid-gutter));
+      width: var(--sidebar-width);
     }
   }
 
   page-content {
     display: flex;
     flex-direction: column;
-    grid-column: 3 / 10;
+    grid-column: 2;
     grid-row: 1;
     min-width: 0;
     margin-block-start: -0.1em;
@@ -137,7 +141,11 @@ const hasToc = Astro.slots.has("toc")
 
     page-footer {
       display: block;
-      margin-block-start: var(--space-xl);
+      margin-block-start: calc(var(--space-xl) + var(--space-xs));
+    }
+
+    &[data-home] page-footer {
+      margin-block-start: var(--space-s);
     }
 
     @media (width < 64rem) {
@@ -147,18 +155,6 @@ const hasToc = Astro.slots.has("toc")
       inline-size: 100%;
       margin-inline: auto;
       padding-block-start: var(--space-s);
-    }
-  }
-
-  @media (width >= 64rem) {
-    page-grid:not([data-toc], :has(prose-content .footnotes)) page-content {
-      grid-column: 3 / 13;
-      max-inline-size: calc(
-        7 *
-        ((var(--grid-max-width) - 13 * var(--grid-gutter-max)) / 12) +
-        6 *
-        var(--grid-gutter-max)
-      );
     }
   }
 </style>

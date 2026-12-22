@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "88x31": "node src/88x31/generate.js",
     "start": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build",
@@ -37,6 +38,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.10",
     "@biomejs/biome": "2.5.1",
+    "sharp": "0.35.3",
     "typescript": "6.0.3"
   }
 }

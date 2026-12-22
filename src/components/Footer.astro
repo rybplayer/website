@@ -1,6 +1,9 @@
 ---
 import SocialIcons from "@/components/SocialIcons.astro"
 import { SITE, SOCIALS } from "@/consts"
+
+type Props = { isHome: boolean }
+const { isHome } = Astro.props
 ---
 
 <footer>
@@ -8,19 +11,24 @@ import { SITE, SOCIALS } from "@/consts"
     &copy; {new Date().getFullYear()}
     {SITE.title}
   </p>
-  <nav aria-label="Gathering webring">
-    <a
-      href="https://kytrinh.me/gathering/ryanbatubara/previous"
-      aria-label="Previous site"
-      >&larr;</a
-    >
-    <a href="https://kytrinh.me/gathering"><i>gathering</i></a>
-    <a
-      href="https://kytrinh.me/gathering/ryanbatubara/next"
-      aria-label="Next site"
-      >&rarr;</a
-    >
-  </nav>
+  <div class="webring">
+    {isHome && (
+      <img src="/static/88x31-light.webp" width="88" height="31" alt="Ryan Y. Batubara" />
+    )}
+    <nav aria-label="Gathering webring">
+      <a
+        href="https://kytrinh.me/gathering/ryanbatubara/previous"
+        aria-label="Previous site"
+        >&larr;</a
+      >
+      <a href="https://kytrinh.me/gathering"><i>gathering</i></a>
+      <a
+        href="https://kytrinh.me/gathering/ryanbatubara/next"
+        aria-label="Next site"
+        >&rarr;</a
+      >
+    </nav>
+  </div>
   <SocialIcons links={SOCIALS} />
 </footer>
 
@@ -30,7 +38,7 @@ import { SITE, SOCIALS } from "@/consts"
     flex-direction: column;
     gap: var(--space-3xs);
     align-items: center;
-    margin-block: var(--space-xs) var(--page-offset-bottom);
+    margin-block-end: var(--page-offset-bottom);
     inline-size: 100%;
 
     p {
@@ -48,6 +56,22 @@ import { SITE, SOCIALS } from "@/consts"
       :global(ul) {
         justify-self: end;
       }
+    }
+  }
+
+  .webring {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3xs);
+  }
+
+  :global(:root[data-theme="dark"]) .webring img {
+    content: url("/static/88x31-dark.webp");
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .webring img {
+      content: url("/static/88x31-dark.webp");
     }
   }
 

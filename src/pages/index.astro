@@ -114,6 +114,12 @@ const series = await getSubposts()
     align-items: start;
   }
 
+  @media (width >= 64rem) {
+    .intro {
+      grid-template-columns: min(34%, 14rem) 1fr;
+    }
+  }
+
   .intro > img {
     inline-size: 100%;
     block-size: auto;

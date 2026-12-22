@@ -21,18 +21,15 @@
 
   --grid-max-width: 75.94rem;
   --grid-gutter: var(--space-s-m);
-  --grid-gutter-max: 1.6875rem;
-  --grid-columns: 12;
+  --content-width: 41.625rem;
+  --sidebar-min: 10.5rem;
   --grid-edge: max(
     var(--grid-gutter),
     (100% - var(--grid-max-width)) / 2 + var(--grid-gutter)
   );
-  --grid-column-width: calc(
-    (
-        min(100%, var(--grid-max-width)) -
-          (var(--grid-columns) + 1) * var(--grid-gutter)
-      ) /
-      var(--grid-columns)
+  --sidebar-width: max(
+    var(--sidebar-min),
+    (100% - var(--content-width)) / 2 - var(--grid-edge) - var(--grid-gutter)
   );
   --bar-gutter: max(var(--grid-gutter), (100% - var(--measure)) / 2);
   --bar-border-image: linear-gradient(
@@ -49,10 +46,13 @@
   @media (width < 24rem) {
     --grid-gutter: var(--space-xs);
   }
-}
 
-html {
   scrollbar-gutter: stable;
+
+  @media (width >= 64rem) {
+    scrollbar-gutter: stable both-edges;
+    --grid-gutter: clamp(var(--space-xs), 10vw - 5.625rem, var(--space-s-m));
+  }
 
   @media (width < 64rem) {
     --bar-nav-height: calc(2rem + 2 * var(--space-3xs) + 2px);
